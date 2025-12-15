@@ -33,6 +33,7 @@ pub async fn run_with_drain<F, O>(
 	F: AsyncFnOnce(DrainWatcher, watch::Receiver<()>) -> O,
 	O: Send + 'static,
 {
+	println!("run_with_drain");
 	let (sub_drain_signal, sub_drain) = new();
 	let (trigger_force_shutdown, force_shutdown) = watch::channel(());
 	let trigger_force_shutdown_cpy = trigger_force_shutdown.clone();
